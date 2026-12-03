@@ -30,13 +30,13 @@ jobs:
         run: chmod +x mvnw && ./mvnw -B verify
       - name: Upload test reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-reports
           path: target/surefire-reports/
           if-no-files-found: ignore
       - name: Upload jar
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ledger-jar
           path: target/ledger-system-*.jar
